@@ -278,24 +278,23 @@ footer a{color:var(--sun)}
 </div></footer>
 
 <script>
-{
+  const PHOTO_DIR="images/organizers/";
   const orgs=[
-    ["Hezhen Hu","The University of Texas at Austin","https://alexhu.top/images/Self.jpg"],
-    ["Yue Jiang","University of Utah"],
-    ["Saad Hassan","Tulane University"],
-    ["Chaelin Kim","Tulane University"],
-    ["Yincheng Jin","Binghamton University"],
-    ["Matthew Seita","Gallaudet University"],
-    ["Maartje De Meulder","HU University of Applied Sciences Utrecht"],
-    ["Abraham Glasser","Gallaudet University"],
-    ["Oscar Koller","Microsoft"],
-    ["Raja Kushalnagar","Gallaudet University"],
-    ["Naomi Caselli","Boston University"]
+    ["Hezhen Hu","The University of Texas at Austin","hezhen-hu.jpg"],
+    ["Yue Jiang","University of Utah","yue-jiang.jpg"],
+    ["Saad Hassan","Tulane University","saad-hassan.jpg"],
+    ["Chaelin Kim","Tulane University","chaelin-kim.jpg"],
+    ["Yincheng Jin","Binghamton University","yincheng-jin.jpg"],
+    ["Matthew Seita","Gallaudet University","matthew-seita.jpg"],
+    ["Maartje De Meulder","HU University of Applied Sciences Utrecht","maartje-de-meulder.jpg"],
+    ["Abraham Glasser","Gallaudet University","abraham-glasser.jpg"],
+    ["Oscar Koller","Microsoft","oscar-koller.jpg"],
+    ["Raja Kushalnagar","Gallaudet University","raja-kushalnagar.jpg"],
+    ["Naomi Caselli","Boston University","naomi-caselli.jpg"]
   ];
   const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const ini=n=>n.split(" ").filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).slice(0,2).join("");
-  document.getElementById("orgs").innerHTML=orgs.map(([n,a])=>`<li class="org"><span class="av">${esc(ini(n))}</span><div><b>${esc(n)}</b><span>${esc(a)}</span></div></li>`).join("");
-}
+  document.getElementById("orgs").innerHTML=orgs.map(([n,a,p])=>`<li class="org"><span class="av">${esc(ini(n))}${p?`<img src="${esc(PHOTO_DIR+p)}" alt="Photo of ${esc(n)}" loading="lazy" onerror="this.remove()">`:""}</span><div><b>${esc(n)}</b><span>${esc(a)}</span></div></li>`).join("");
 </script>
 </body>
 </html>
