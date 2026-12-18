@@ -206,8 +206,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
       <dl>
         <dt>Length</dt><dd>4–6 pages, excluding references</dd>
         <dt>Format</dt><dd>No specific template required</dd>
-        <dt>Where</dt><dd>OpenReview · submission link coming soon</dd>
-        <dt>Deadline</dt><dd>February 11, 2027 AoE (tentative)</dd>
+        <dt>Where</dt><dd><a href="https://docs.google.com/forms/d/1jk18kYpzI6AQNIwZ_5fnCSo1IPrfltRZ5Q9ppvuXtts/viewform" target="_blank" rel="noopener">Submission form (Google Forms)</a></dd>
+        <dt>Deadline</dt><dd>February 11, 2027 AoE </dd>
         <dt>Accessibility</dt><dd>We will collect communication and accessibility needs in advance and coordinate interpreting and captioning with the conference.</dd>
       </dl>
     </aside>
@@ -280,22 +280,23 @@ footer a{color:var(--sun)}
 
 <script>
   const PHOTO_DIR="Images/Organizers/";
+  // 4th value: the organizer's website ("" = no link)
   const orgs=[
-    ["Hezhen Hu","The University of Texas at Austin","hezhen-hu.jpg"],
-    ["Yue Jiang","University of Utah","yue-jiang.jpg"],
-    ["Saad Hassan","Tulane University","saad-hassan.jpg"],
-    ["Chaelin Kim","Tulane University","chaelin-kim.jpg"],
-    ["Yincheng Jin","Binghamton University","yincheng-jin.jpg"],
-    ["Matthew Seita","Gallaudet University","matthew-seita.png"],
-    ["Maartje De Meulder","HU University of Applied Sciences Utrecht","maartje-de-meulder.jpg"],
-    ["Abraham Glasser","Gallaudet University","abraham-glasser.jpg"],
-    ["Oscar Koller","Microsoft","oscar-koller.jpeg"],
-    ["Raja Kushalnagar","Gallaudet University","raja-kushalnagar.jpg"],
-    ["Naomi Caselli","Boston University","naomi-caselli.jpg"]
+    ["Hezhen Hu","The University of Texas at Austin","hezhen-hu.jpg","https://alexhu.top/"],
+    ["Yue Jiang","University of Utah","yue-jiang.jpg","https://yuejiang-nj.github.io/"],
+    ["Saad Hassan","Tulane University","saad-hassan.jpg","https://www.saadh.info/"],
+    ["Chaelin Kim","Tulane University","chaelin-kim.jpg","https://chaelin0722.github.io/introduction/"],
+    ["Yincheng Jin","Binghamton University","yincheng-jin.jpg","https://yinchengjin.github.io/"],
+    ["Matthew Seita","Gallaudet University","matthew-seita.png",""],
+    ["Maartje De Meulder","HU University of Applied Sciences Utrecht","maartje-de-meulder.jpg","https://maartjedemeulder.be/"],
+    ["Abraham Glasser","Gallaudet University","abraham-glasser.jpg",""],
+    ["Oscar Koller","Microsoft","oscar-koller.jpeg","https://www.microsoft.com/en-us/research/people/oskoller/"],
+    ["Raja Kushalnagar","Gallaudet University","raja-kushalnagar.jpg","https://gallaudet.edu/personnel/raja-kushalnagar/"],
+    ["Naomi Caselli","Boston University","naomi-caselli.jpg","https://www.bu.edu/wheelock/profile/naomi-caselli/"]
   ];
   const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const ini=n=>n.split(" ").filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).slice(0,2).join("");
-  document.getElementById("orgs").innerHTML=orgs.map(([n,a,p])=>`<li class="org"><span class="av">${esc(ini(n))}${p?`<img src="${esc(PHOTO_DIR+p)}" alt="Photo of ${esc(n)}" loading="lazy" onerror="this.remove()">`:""}</span><div><b>${esc(n)}</b><span>${esc(a)}</span></div></li>`).join("");
+  document.getElementById("orgs").innerHTML=orgs.map(([n,a,p,u])=>`<li>${u?`<a class="org" href="${esc(u)}" target="_blank" rel="noopener">`:`<div class="org">`}<span class="av">${esc(ini(n))}${p?`<img src="${esc(/^https?:\/\//.test(p)?p:PHOTO_DIR+p)}" alt="Photo of ${esc(n)}" loading="lazy" onerror="this.remove()">`:""}</span><div><b>${esc(n)}</b><span>${esc(a)}</span></div>${u?`</a>`:`</div>`}</li>`).join("");
 </script>
 </body>
 </html>
